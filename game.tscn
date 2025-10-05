@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://crw542ckn65gh"]
+
+[ext_resource type="PackedScene" uid="uid://u67vd32txwds" path="res://player.tscn" id="1_80nbo"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_80nbo"]
+normal = Vector2(0, 1)
+distance = -100.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e2o6t"]
+distance = -100.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_feb5d"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fc0e3"]
+normal = Vector2(1, 0)
+distance = -100.0
+
+[node name="game" type="Node2D"]
+
+[node name="player" parent="." instance=ExtResource("1_80nbo")]
+position = Vector2(-22, -25)
+motion_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -1)
+
+[node name="StaticBody2D_top" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D_top"]
+position = Vector2(0, -1)
+shape = SubResource("WorldBoundaryShape2D_80nbo")
+debug_color = Color(0.513726, 0.545098, 0.521569, 0.796078)
+
+[node name="StaticBody2D_bottom" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D_bottom"]
+shape = SubResource("WorldBoundaryShape2D_e2o6t")
+
+[node name="StaticBody2D_right" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D_right"]
+position = Vector2(100, 0)
+shape = SubResource("WorldBoundaryShape2D_feb5d")
+
+[node name="StaticBody2D_left" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D_left"]
+shape = SubResource("WorldBoundaryShape2D_fc0e3")
